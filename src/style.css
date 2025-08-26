@@ -1,0 +1,505 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 视口包装器 */
+.viewport {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    overflow: auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 主容器 - 响应式设计 */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #000000;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 头部区域 */
+.header-section {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* padding-left和padding-right将通过JavaScript动态设置 */
+}
+
+/* 标题和矩形框组合块 */
+.title-rect-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 400px;
+    max-width: 1395px;
+}
+
+/* 矩形元素 - 响应式设计 */
+.rect-element {
+    flex: 1;
+    min-width: 400px;
+    max-width: 1395px;
+    min-height: 85px;
+    background-color: #27292B;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* 固定按钮间距由 gap 控制，不随容器宽度拉伸 */
+    flex-wrap: nowrap; /* 默认不换行，尽量单行展示 */
+    gap: 0; /* 具体按钮间距转移给轨道容器控制 */
+    padding: 15px 20px;
+    margin-right: 20px;
+    box-sizing: border-box;
+    width: 100%; /* 让容器占满可用空间以容纳更多按钮宽度 */
+    max-width: none; /* 取消最大宽度限制，随网格铺满 */
+    position: relative;
+    overflow: hidden; /* 为滚动视图裁剪内容 */
+    /* margin-left将通过JavaScript动态设置为0 */
+}
+/* 上方选择设备按钮 */
+.button {
+    background-color: #000000;
+    border: none;
+    color: white;
+    padding: clamp(6px, 0.8vw, 14px) clamp(10px, 1.2vw, 18px);
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex; /* 作为flex子项更好控制收缩 */
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(13px, 1.5vw, 22px);
+    margin: 0; /* 使用容器gap固定间距 */
+    transition: background-color 0.3s, font-size 0.2s, padding 0.2s;
+    cursor: pointer;
+    white-space: nowrap; /* 防止按钮内部文字换行 */
+}
+
+/* 顶部按钮滚动视图与轨道 */
+.buttons-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+.button-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px; /* 固定按钮间距 */
+}
+
+/* 左右滚动控制按钮 */
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    background: #3a3b3d;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    display: none; /* 默认隐藏，内容溢出时显示 */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.scroll-btn.prev { left: 6px; }
+.scroll-btn.next { right: 6px; }
+.rect-element.has-scroll .scroll-btn.prev { left: 6px; }
+.rect-element.has-scroll .scroll-btn.next { right: 6px; }
+
+.rect-element.has-scroll .scroll-btn { display: inline-flex; }
+.rect-element.has-scroll .buttons-viewport { margin: 0 20px; }
+
+.button:hover {
+    background-color: #ca7600; 
+    color: white;
+}
+
+.button.selected {
+    background-color: #ca7600; /* 选中时的橘色 */
+    color: white;
+}
+
+
+/* 标题文字 */
+.title-text {
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 48px;
+    color: #FFFFFF;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    max-width: 100%;
+    word-break: keep-all;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    white-space: normal;
+    /* 确保文字能够自适应换行 */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    /* 保持文字在容器内 */
+    box-sizing: border-box;
+    /* 确保文字不会溢出容器 */
+    hyphens: auto;
+    /* 最小高度确保视觉效果 */
+    min-height: 60px;
+}
+
+/* VIVID - AES67 文字 */
+.vivid-text {
+    width: auto;
+    min-width: 200px;
+    height: 85px;
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-weight: 800; /* ExtraBold */
+    font-size: 48px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* 通道网格 */
+.channels-grid {
+    display: grid;
+    gap: 15px;
+    padding: 0px;
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    /* 网格列数将通过JavaScript动态设置（支持1、2、4、5、8、10、20列布局，适配40个通道） */
+}
+
+/* 通道元素 */
+.channel {
+    position: relative;
+    width: 220px;
+    height: 291.04px;
+    background-color: #333333;
+    border: 1px solid #555555;
+}
+
+/* 通道编号文本 */
+.channel-number {
+    position: absolute;
+    width: 42px;
+    height: 39.18px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 20px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 通道矩形框 */
+.channel-rect {
+    position: absolute;
+    width: 168px;
+    height: 39.18px;
+    background-color: #27292B;
+}
+
+/* 通道标签文本 */
+.channel-label {
+    position: absolute;
+    width: 168px;
+    height: 39.18px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 15px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* 刻度容器 */
+.scale-container {
+    position: relative;
+}
+
+/* 刻度文字 */
+.scale-text {
+    position: absolute;
+    width: 12.2px;
+    height: 13.61px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 8px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* 刻度线 */
+.scale-line {
+    position: absolute;
+    width: 6.78px;
+    height: 2px;
+    background-color: #767474;
+    z-index: 3;
+}
+
+/* 电平值显示 */
+.level-value {
+    position: absolute;
+    width: 113px;
+    height: 85.07px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 48px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* 电平条 */
+.level-bar {
+    position: absolute;
+    width: 50.16px;
+    height: 198.07px;
+    background-color: #17181C;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* 动态电平指示器 */
+.level-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50.16px;
+    transition: height 0.2s ease-out, background-color 0.2s ease-out;
+    border-radius: 0;
+}
+
+/* 背景容器 */
+.background-rect {
+    position: absolute;
+    width: 200px;
+    height: 223.88px;
+    background-color: #27292B;
+    z-index: 1;
+}
+
+/* 低电平警报器 */
+.low-level-alarm {
+    position: absolute;
+    width: 32.54px;
+    height: 36.29px;
+    background-color: #17181C;
+    transition: background-color 0.2s ease-out;
+    z-index: 3;
+}
+
+/* LUFS单位标识 */
+.lufs-label {
+    position: absolute;
+    width: 113px;
+    height: 20.15px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 13px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* 电平低警报文字 */
+.alarm-text {
+    position: absolute;
+    width: 113px;
+    height: 21.27px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 8px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* 电平低警报文字标签 */
+.alarm-label {
+    position: absolute;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 12px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    white-space: nowrap;
+    z-index: 3;
+}
+
+/* 响应式媒体查询 */
+@media (max-width: 1400px) {
+    .channels-grid {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .header-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    .title-rect-block {
+        min-width: 300px;
+        max-width: 100%;
+        /* 确保在小屏幕上也能自适应 */
+        width: fit-content;
+    }
+    
+    .rect-element {
+        margin-right: 0;
+        margin-left: 0;
+        min-width: 300px;
+        max-width: 100%;
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap; /* 仍尽量单行展示 */
+    }
+    
+    .title-text {
+        /* 在小屏幕上适当减小字体大小 */
+        font-size: 36px;
+        min-height: 50px;
+    }
+
+    .vivid-text {
+        /* 与标题保持一致的缩放 */
+        font-size: 36px;
+        height: auto;
+        line-height: 1.2;
+    }
+    
+    .vivid-text {
+        width: auto;
+        justify-content: center;
+        align-self: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .viewport {
+        padding: 10px;
+    }
+    
+    .header-section {
+        padding: 15px;
+    }
+    
+    .title-rect-block {
+        min-width: 250px;
+    }
+    
+    .rect-element {
+        min-width: 250px;
+        padding: 10px 15px;
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap; /* 在中小屏也尽量单行展示 */
+    }
+    .button {
+        font-size: clamp(12px, 2.4vw, 18px);
+        padding: clamp(6px, 1.4vw, 10px) clamp(8px, 1.6vw, 12px);
+        margin: 0;
+    }
+    
+    .title-text {
+        /* 在移动设备上进一步减小字体大小 */
+        font-size: 28px;
+        min-height: 40px;
+    }
+
+    .vivid-text {
+        /* 与标题保持一致的缩放 */
+        font-size: 28px;
+        height: auto;
+        line-height: 1.2;
+    }
+    
+    .channels-grid {
+        padding: 15px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .channel {
+        width: 200px;
+    }
+
+    .button {
+        font-size: clamp(11px, 3.4vw, 14px);
+        padding: clamp(5px, 1.8vw, 8px) clamp(6px, 2.2vw, 10px);
+        margin: 0;
+    }
+
+    /* 在极窄屏下允许换行，避免溢出 */
+    .rect-element {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 10px;
+    }
+}

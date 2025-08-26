@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="page-order" content="1">
+    <title>翻译-电平监控</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script src="script.js"></script>
+    <div class="viewport">
+        <div class="container">
+            <!-- 头部区域 -->
+            <div class="header-section">
+                <!-- 标题和矩形框组合块 -->
+                <div class="title-rect-block">
+                    <!-- 矩形元素 -->
+                    <div class="rect-element">
+                        <button class="scroll-btn prev" aria-label="prev">«</button>
+                        <div class="buttons-viewport">
+                            <div class="button-track">
+                                <!-- 选择设备按钮 -->
+                                <input type="button" class="button" data-link="1-index.html" value="主-鲁谷707-城楼-1-2">
+                                <input type="button" class="button" data-link="2-page-backup-1.html"value="备-鲁谷707-城楼-1-2">
+                                <input type="button" class="button" data-link="3-page-east-3.html" value="主备-东华表-3">
+                                <input type="button" class="button" data-link="4-page-86-4.html" value="主备-86号-4">
+                                <input type="button" class="button" data-link="5-page-west-5.html" value="主备-西华表-5">
+                            </div>
+                        </div>
+                        <button class="scroll-btn next" aria-label="next">»</button>
+                    </div>
+                </div>
+                <!-- VIVID - AES67 文字 -->
+                <div class="vivid-text">AES67 - 翻译电平表监控</div>
+            </div>
+
+            <!-- 通道网格 -->
+            <div class="channels-grid">
+                <!-- 42个通道将在这里生成（21个输入通道 + 21个输出通道） -->
+                <script id="channel-config" type="application/json">
+                    {
+                        "inputChannels": 21,
+                        "outputChannels": 21,
+                        "inputLabels": [
+                            "英语 analog in1",
+                            "俄语 analog in2",
+                            "朝鲜语 analog in3",
+                            "阿拉伯语 analog in4",
+                            "法语 analog in5",
+                            "西班牙语 analog in6",
+                            "柬埔寨语 analog in7",
+                            "印尼语 analog in8",
+                            "老挝语 analog in9",
+                            "马来语 analog in10",
+                            "泰语 analog in11",
+                            "缅甸语 analog in12",
+                            "波斯语 analog in13",
+                            "塞尔维亚语 analog in14",
+                            "斯洛伐克语 analog in15",
+                            "越南语 analog in16",
+                            "韩语 analog in17",
+                            "土耳其语 analog in18",
+                            "葡萄牙语 analog in19",
+                            "中文 analog in20",
+                            "原声 analog in21"
+                        ],
+                        "outputLabels": [
+                            "英语 analog out1",
+                            "俄语 analog out2",
+                            "朝鲜语 analog out3",
+                            "阿拉伯语 analog out4",
+                            "法语 analog out5",
+                            "西班牙语 analog out6",
+                            "柬埔寨语 analog out7",
+                            "印尼语 analog out8",
+                            "老挝语 analog out9",
+                            "马来语 analog out10",
+                            "泰语 analog out11",
+                            "缅甸语 analog out12",
+                            "波斯语 analog out13",
+                            "塞尔维亚语 analog out14",
+                            "斯洛伐克语 analog out15",
+                            "越南语 analog out16",
+                            "韩语 analog out17",
+                            "土耳其语 analog out18",
+                            "葡萄牙语 analog out19",
+                            "中文 analog out20",
+                            "原声 analog out21"
+                        ]
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

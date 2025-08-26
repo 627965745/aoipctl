@@ -1,0 +1,417 @@
+/* Channel component styles - migrated from original style.css */
+
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.viewport {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    overflow: auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #000000;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar styles for RouteMonitor */
+.route-sidebar {
+    width: 190px;
+    background-color: #2d2d2d;
+    border-right: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+}
+
+.route-sidebar-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #444;
+    color: #fff;
+    font-weight: bold;
+    font-size: 24px;
+    background-color: #333;
+}
+
+.route-list {
+    flex: 1;
+    overflow: auto;
+}
+
+.route-item {
+    padding: 14px 20px;
+    cursor: pointer;
+    color: #fff;
+    border-bottom: 1px solid #444;
+    font-size: 18px;
+    transition: background-color 0.2s;
+}
+
+.route-item:hover {
+    background-color: #3a3a3a;
+}
+
+.route-item.selected {
+    background-color: #4a9eff;
+    font-weight: bold;
+}
+
+.channel-list {
+    background-color: #1a1a1a;
+}
+
+.channel-item {
+    padding: 8px 15px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 16px;
+    border-bottom: 1px solid #333;
+    transition: background-color 0.2s;
+}
+
+.channel-item:hover {
+    background-color: #555;
+}
+
+.channel-item.selected {
+    background-color: #666;
+    color: #fff;
+}
+
+.connection-status {
+    font-size: 14px;
+}
+
+/* 侧边栏中的连接状态样式（如果还有的话）*/
+.route-sidebar .connection-status {
+    padding: 12px 20px;
+    border-top: 1px solid #444;
+    background-color: #1a1a1a;
+}
+
+.connection-status.connected {
+    color: #4caf50;
+}
+
+.connection-status.disconnected {
+    color: #f44336;
+}
+
+/* Main content area */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-header {
+    height: 60px;
+    background-color: #333;
+    border-bottom: 1px solid #444;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    color: #fff;
+}
+
+.header-left {
+    margin: 0;
+    font-size: 18px;
+    flex: 1;
+}
+
+.header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-center h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.header-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.content-header .host-info {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.content-body {
+    flex: 1;
+    overflow: auto;
+    padding: 6px;
+}
+
+.loading-state,
+.error-state,
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 16px;
+}
+
+.error-state {
+    color: #f44336;
+}
+
+.empty-state {
+    color: #666;
+}
+
+/* 通道网格 - 使用原始样式 */
+.channels-grid {
+    display: grid;
+    gap: 6px;
+    padding: 0px;
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    /* 网格列数将通过JavaScript动态设置（支持1、2、4、5、8、11、22列布局，适配多种通道数） */
+}
+
+/* 通道元素 - 缩小尺寸以适应11列布局 */
+.channel {
+    position: relative;
+    width: 180px;
+    height: 240px;
+    background-color: #333333;
+    border: 1px solid #555555;
+    transition: width 0.1s ease-out, height 0.1s ease-out;
+}
+
+.channel-content {
+    position: relative;
+    width: 180px;
+    height: 240px;
+    transition: transform 0.1s ease-out;
+}
+
+/* 通道编号文本 - 缩小尺寸 */
+.channel-number {
+    position: absolute;
+    width: 34px;
+    height: 32px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 16px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 通道矩形框 - 缩小尺寸 */
+.channel-rect {
+    position: absolute;
+    width: 137px;
+    height: 32px;
+    background-color: #27292B;
+}
+
+/* 通道标签文本 - 缩小尺寸 */
+.channel-label {
+    position: absolute;
+    width: 137px;
+    height: 32px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 11px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 背景容器 - 缩小尺寸 */
+.background-rect {
+    position: absolute;
+    width: 164px;
+    height: 184px;
+    background-color: #27292B;
+    z-index: 1;
+}
+
+/* 刻度容器 */
+.scale-container {
+    position: relative;
+}
+
+/* 刻度文字 - 缩小尺寸 */
+.scale-text {
+    position: absolute;
+    width: 10px;
+    height: 11px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 7px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* 刻度线 - 缩小尺寸 */
+.scale-line {
+    position: absolute;
+    width: 5.5px;
+    height: 1.5px;
+    background-color: #767474;
+    z-index: 3;
+}
+
+/* 电平值显示 - 缩小尺寸 */
+.level-value {
+    position: absolute;
+    width: 92px;
+    height: 70px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 38px;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* 电平条 - 缩小尺寸 */
+.level-bar {
+    position: absolute;
+    width: 41px;
+    height: 163px;
+    background-color: #17181C;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* 动态电平指示器 - 缩小尺寸 */
+.level-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 41px;
+    transition: height 0.2s ease-out, background-color 0.2s ease-out;
+    border-radius: 0;
+}
+
+/* 低电平警报器 - 缩小尺寸 */
+.low-level-alarm {
+    position: absolute;
+    width: 29px;
+    height: 29px;
+    background-color: #17181C;
+    transition: background-color 0.2s ease-out;
+    z-index: 3;
+}
+
+/* LUFS单位标识 - 缩小尺寸 */
+.lufs-label {
+    position: absolute;
+    width: 92px;
+    height: 16px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 10px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* 电平低警报文字 - 缩小尺寸 */
+.alarm-text {
+    position: absolute;
+    width: 92px;
+    height: 17px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400; /* Regular */
+    font-size: 7px;
+    color: #767474;
+    letter-spacing: 0;
+    line-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+/* Output channel styles - outer light, inner dark */
+.channel.output-channel .channel-rect {
+    background-color: #27292B !important;
+}
+
+.channel.output-channel .background-rect {
+    background-color: #27292B !important;
+}
+
+/* Output channel text colors for light outer background */
+.channel.output-channel .channel-number {
+    color: #000000 !important;
+}
+
+.channel.output-channel .channel-label {
+    color: #FFFFFF !important; /* White text on dark label background */
+}
+
+/* Level colors */
+.level-indicator.red {
+    background-color: #B33B3B !important;
+}
+
+.level-indicator.green {
+    background-color: #4D8920 !important;
+}
+
+.level-indicator.blue {
+    background-color: #4B3A9F !important;
+}
+
+/* Alarm state */
+.low-level-alarm.active {
+    background-color: #B33B3B !important;
+}
+
+/* 响应式媒体查询 - 使用原始样式 */
+
+
